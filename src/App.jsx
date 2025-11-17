@@ -106,7 +106,7 @@ const App = () => (
         <h1 className="mt-3 text-4xl font-medium text-[#1E1E1E] sm:text-[100px]">
           Study<span className="text-[#35a83b]">Smart</span>
         </h1>
-        <div className="text-sm sm:text-[32px] font-normal flex flex-wrap items-center justify-center lg:justify-start gap-2">
+        <div className="text-sm sm:text-[32px] font-normal flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2">
           <p>Brought to you from</p>
           <div className="inline-flex items-center gap-2">
             <img
