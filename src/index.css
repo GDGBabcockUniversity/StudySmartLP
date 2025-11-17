@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Product Sans", "Product Sans Light", "Google Sans", "Inter",
+      -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #111827;
+    background-color: #e1e4eb;
+  }
+}
+
+@layer utilities {
+  .font-product-light {
+    font-family: "Product Sans Light", "Product Sans", "Google Sans", "Inter",
+      -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+  }
+}
