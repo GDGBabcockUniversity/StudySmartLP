@@ -1,44 +1,103 @@
 import { BiRightArrowCircle } from "react-icons/bi";
+import {
+  FileSpreadsheet,
+  Scale,
+  Monitor,
+  UsersRound,
+  LineChart,
+  Cog,
+  Sprout,
+  Wrench,
+  Brain,
+  Stethoscope,
+  Building2,
+  Scroll,
+} from "lucide-react";
 import notebookIllustration from "./assets/Notes.png";
 import googleDevelopersLogo from "./assets/google-developers-svgrepo-com 1.png";
 
 const courseChips = [
-  { label: "Accounting", icon: "🧾", color: "#F9AB0026", textColor: "#F9AB00" },
-  { label: "Law", icon: "⚖️", color: "#FCE3E1", textColor: "#EA4335" },
+  {
+    label: "Accounting",
+    Icon: FileSpreadsheet,
+    color: "#F9AB0026",
+    textColor: "#F9AB00",
+  },
+  { label: "Law", Icon: Scale, color: "#FCE3E1", textColor: "#EA4335" },
   {
     label: "Computer Science",
-    icon: "💻",
+    Icon: Monitor,
     color: "#E1EBFF",
     textColor: "#4285F4",
   },
   {
     label: "Mass communication",
-    icon: "👥",
+    Icon: UsersRound,
     color: "#DDF4DA",
     textColor: "#34A853",
   },
-  { label: "Economics", icon: "📊", color: "#EA433526", textColor: "#EA4335" },
+  {
+    label: "Economics",
+    Icon: LineChart,
+    color: "#EA433526",
+    textColor: "#EA4335",
+  },
   {
     label: "Software Engineering",
-    icon: "🧠",
+    Icon: Cog,
     color: "#367CFF26",
     textColor: "#4285F4",
   },
 ];
 
 const courseChips2 = [
-  { label: "Agriculture", icon: "🌿", color: "#E1F2E5", textColor: "#34A853" },
+  {
+    label: "Agriculture",
+    Icon: Sprout,
+    color: "#E1F2E5",
+    textColor: "#34A853",
+  },
   {
     label: "Mechanical Engineering",
-    icon: "🔧",
+    Icon: Wrench,
     color: "#EA433526",
     textColor: "#EA4335",
   },
-  { label: "ILD", icon: "🧠", color: "#FEF2D9", textColor: "#F9AB00" },
-  { label: "Nursing", icon: "🏥", color: "#E1EBFF", textColor: "#4285F4" },
-  { label: "Architecture", icon: "🏛️", color: "#E1F2E5", textColor: "#34A853" },
-  { label: "History", icon: "📜", color: "#FEF2D9", textColor: "#F9AB00" },
+  { label: "ILD", Icon: Brain, color: "#FEF2D9", textColor: "#F9AB00" },
+  {
+    label: "Nursing",
+    Icon: Stethoscope,
+    color: "#E1EBFF",
+    textColor: "#4285F4",
+  },
+  {
+    label: "Architecture",
+    Icon: Building2,
+    color: "#E1F2E5",
+    textColor: "#34A853",
+  },
+  { label: "History", Icon: Scroll, color: "#FEF2D9", textColor: "#F9AB00" },
 ];
+
+const CourseChip = ({ label, Icon, color, textColor }) => (
+  <span
+    className="inline-flex items-center justify-center gap-2 rounded-[20px] px-5 py-[15px] sm:text-xl"
+    style={{ backgroundColor: color }}
+  >
+    <span
+      aria-hidden="true"
+      className="text-sm sm:text-lg font-medium"
+      style={{ color: textColor }}
+    >
+      {label}
+    </span>
+    <Icon
+      className="h-4 w-4 sm:h-5 sm:w-5"
+      strokeWidth={2.5}
+      style={{ color: textColor }}
+    />
+  </span>
+);
 
 const App = () => (
   <main className="w-full bg-white p-8 md:p-12 flex flex-col gap-10">
@@ -90,32 +149,14 @@ const App = () => (
       <h2 className="sm:text-3xl font-product-light text-[#1E1E1E] md:text-2xl">
         All your courses at the tip of your fingers
       </h2>
-      <div className="mt-6 grid grid-cols-2 gap-6 sm:flex justify-center">
+      <div className="mt-6 grid grid-cols-2 gap-6 sm:flex justify-center flex-wrap">
         {courseChips.map((chip) => (
-          <span
-            key={chip.label}
-            className="inline-flex items-center justify-center gap-2 rounded-[20px] px-5 py-[15px] sm:text-xl"
-            style={{ backgroundColor: chip.color, color: chip.textColor }}
-          >
-            <span aria-hidden="true" className="text-sm sm:text-lg">
-              {chip.label}
-            </span>
-            {chip.icon}
-          </span>
+          <CourseChip key={chip.label} {...chip} />
         ))}
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-6 sm:flex justify-center">
+      <div className="mt-6 grid grid-cols-2 gap-6 sm:flex justify-center flex-wrap">
         {courseChips2.map((chip) => (
-          <span
-            key={chip.label}
-            className="inline-flex items-center justify-center gap-2 rounded-[20px] px-5 py-[15px] sm:text-xl"
-            style={{ backgroundColor: chip.color, color: chip.textColor }}
-          >
-            <span aria-hidden="true" className="text-sm sm:text-lg">
-              {chip.label}
-            </span>
-            {chip.icon}
-          </span>
+          <CourseChip key={chip.label} {...chip} />
         ))}
       </div>
     </section>
